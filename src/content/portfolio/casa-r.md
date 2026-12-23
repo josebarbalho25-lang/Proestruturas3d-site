@@ -43,6 +43,18 @@ gallery:
     alt: Isométrico do aquecimento solar com boiler de 500 litros
   - src: /images/projetos/casa-r/08-esgoto-cozinha-lavanderia.jpg
     alt: Isométrico do esgoto da cozinha, lavanderia e área de lazer
+galleries:
+  - eyebrow: Complementares
+    title: O projeto hidrossanitário
+    intro: Água fria, água quente com aquecimento solar, esgoto e águas pluviais.
+    kind: pranchas
+    items:
+      - src: /images/projetos/casa-r/hidro-02-rede-completa.jpg
+        alt: Rede completa de água fria e água quente, com coletores, boiler e reservatórios
+      - src: /images/projetos/casa-r/hidro-01-aquecimento-solar.jpg
+        alt: Aquecimento solar com circulação forçada, boiler de 500 litros e sifão hidráulico
+      - src: /images/projetos/casa-r/hidro-03-caixas-dagua.jpg
+        alt: Interligação das caixas d'água, com extravasão e limpeza
 ---
 
 ## Escopo

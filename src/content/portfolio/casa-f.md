@@ -1,11 +1,12 @@
 ---
 title: Casa F
-summary: Residência unifamiliar de 267 m² com projeto estrutural, hidrossanitário e elétrico, e execução da obra sob a mesma responsabilidade técnica.
+summary: Residência unifamiliar de 267 m² com projeto estrutural, hidrossanitário, elétrico e da piscina, e execução da obra sob a mesma responsabilidade técnica.
 category: Residencial
 disciplines:
   - Concreto Armado
   - Escadas
   - Hidrossanitário
+  - Piscina
   - Elétrico
   - Execução de Obra
 highlights:
@@ -40,6 +41,22 @@ gallery:
     alt: Isométricos de água fria por ambiente
   - src: /images/projetos/casa-f/07-isometricos-esgoto.jpg
     alt: Isométricos e detalhes de esgoto
+galleries:
+  - eyebrow: Piscina
+    title: A piscina em blocos de concreto
+    intro: Paredes em alvenaria armada e grauteada sobre radier, com a sequência de execução em prancha.
+    kind: pranchas
+    items:
+      - src: /images/projetos/casa-f/piscina-01-isometrico.jpg
+        alt: Isométrico da piscina em blocos de concreto sobre o radier, com as medidas gerais
+      - src: /images/projetos/casa-f/piscina-02-assentamento.jpg
+        alt: Assentamento das primeiras fiadas, com as barras verticais já embutidas no radier
+      - src: /images/projetos/casa-f/piscina-03-banco.jpg
+        alt: Banco interno da piscina, com a laje armada sobre blocos
+      - src: /images/projetos/casa-f/piscina-04-quina.jpg
+        alt: Armadura horizontal na quina, fiada por fiada
+      - src: /images/projetos/casa-f/piscina-05-corte.jpg
+        alt: Corte longitudinal da piscina, com as fiadas de canaleta grauteada
 ---
 
 ## Escopo
@@ -55,4 +72,8 @@ que foi calculado é o que vai para o canteiro.
   pressurizador, esgoto e águas pluviais, com isométricos de cada ambiente e
   lista de conexões.
 - **Projeto elétrico**.
+- **Piscina** de 5,99 x 2,99 m, com 1,40 m de profundidade, em blocos de
+  concreto 19x39 armados e grauteados sobre radier de 20 cm. As barras
+  verticais são embutidas na concretagem do radier, o que dispensa arranques
+  e emendas.
 - **Execução da obra** sob a mesma responsabilidade técnica.

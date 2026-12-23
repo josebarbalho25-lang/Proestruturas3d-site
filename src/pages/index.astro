@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SoftwareCard from '../components/SoftwareCard.astro';
+import ProductButtons from '../components/ProductButtons.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
 import HireCta from '../components/HireCta.astro';
@@ -10,6 +11,15 @@ import { SOFTWARES } from '../config/softwares';
 import { ENGINEER, SITE, CONTACT, whatsappLink } from '../config/site';
 
 const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+// O A-PORT tem a faixa própria logo abaixo da grade, por isso não repete no cartão.
+const aport = SOFTWARES.find((s) => s.id === 'a-port')!;
+const naGrade = SOFTWARES.filter((s) => s.id !== 'a-port');
+
+const complementares = [
+  { casa: 'casa-j', nome: 'Casa J', img: '/images/projetos/casa-j/hidro-05-casa-de-maquinas.jpg', texto: 'Água fria e quente, esgoto, piscina e casa de máquinas.' },
+  { casa: 'casa-r', nome: 'Casa R', img: '/images/projetos/casa-r/hidro-02-rede-completa.jpg', texto: 'Rede completa, com aquecimento solar e boiler.' },
+  { casa: 'casa-f', nome: 'Casa F', img: '/images/projetos/casa-f/05-caixas-dagua.jpg', texto: 'Água fria, esgoto e águas pluviais.' },
+];
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
@@ -21,7 +31,7 @@ const negocio = {
   name: SITE.name,
   url: SITE.url,
   description: SITE.description,
-  image: `${SITE.url}/images/projetos/obra-contencao.jpg`,
+  image: `${SITE.url}/images/fundos/predio-concreto.jpg`,
   logo: `${SITE.url}/images/marca/jb-completa.svg`,
   telephone: `+${CONTACT.whatsappNumber}`,
   email: ENGINEER.email,
@@ -52,13 +62,13 @@ const negocio = {
       </div>
 
       <figure class="hero__obra">
-        <img src="/images/projetos/obra-contencao.jpg" alt="Viga de contenção em concreto armado em execução, com a armadura do trecho seguinte" width="1600" height="900" />
+        <img src="/images/fundos/predio-concreto.jpg" alt="Edifício com estrutura de concreto aparente e balanços, ao entardecer" width="1344" height="756" fetchpriority="high" />
       </figure>
     </div>
     <div class="container">
       <dl class="stats">
         <div><dt>Áreas de atuação</dt><dd>Concreto · Alvenaria · Aço · Fundações</dd></div>
-        <div><dt>Softwares próprios</dt><dd>6 ferramentas</dd></div>
+        <div><dt>Softwares próprios</dt><dd>{SOFTWARES.length} ferramentas</dd></div>
         <div><dt>Normas</dt><dd>NBR 6118 · 16868 · 8800 · 14762 · 6122</dd></div>
       </dl>
     </div>
@@ -72,8 +82,26 @@ const negocio = {
         <p class="lead">Desenvolvidas a partir da experiência real de projeto, para acelerar o seu trabalho sem abrir mão do rigor técnico.</p>
       </div>
       <div class="grid grid--3">
-        {SOFTWARES.map((s) => <SoftwareCard software={s} />)}
+        {naGrade.map((s) => <SoftwareCard software={s} />)}
       </div>
+    </div>
+  </section>
+
+  <section class="section aport">
+    <div class="container aport__inner">
+      <div class="aport__texto">
+        <span class="eyebrow">Em desenvolvimento</span>
+        <h2>{aport.name}</h2>
+        <p class="lead">{aport.tagline}.</p>
+        <ul class="aport__lista">
+          {aport.features.slice(0, 5).map((f) => <li><Icon name="check" size={18} /> {f}</li>)}
+        </ul>
+        <ProductButtons software={aport} />
+        <a class="aport__link" href="/softwares/a-port/">Ver telas e recursos <Icon name="arrow" size={18} /></a>
+      </div>
+      <figure class="aport__foto">
+        <img src="/images/softwares/a-port/dez-lajes-wood-armer.jpg" alt="Momentos de Wood-Armer nas lajes de uma residência, sobre a estrutura no 3D realista" width="1023" height="505" loading="lazy" />
+      </figure>
     </div>
   </section>
 
@@ -102,6 +130,25 @@ const negocio = {
         {projects.map((p) => <ProjectCard project={p} />)}
       </div>
       <p class="more"><a class="btn btn--outline" href="/portfolio/">Ver portfólio e serviços <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Projetos complementares</span>
+        <h2>Hidrossanitário compatibilizado com a estrutura</h2>
+        <p class="lead">O projeto complementar sai do mesmo modelo 3D da estrutura: a tubulação que atravessa viga ou laje é resolvida em projeto, e não na obra.</p>
+      </div>
+      <div class="grid grid--3">
+        {complementares.map((c) => (
+          <a class="card compl" href={`/portfolio/${c.casa}/`}>
+            <img src={c.img} alt={`Projeto hidrossanitário da ${c.nome}`} loading="lazy" />
+            <div class="card__body"><h3>{c.nome}</h3><p>{c.texto}</p></div>
+          </a>
+        ))}
+      </div>
+      <p class="more"><a class="btn btn--outline" href="/projetos-complementares/">Ver projetos complementares <Icon name="arrow" /></a></p>
     </div>
   </section>
 
@@ -146,9 +193,25 @@ const negocio = {
   .quem__foto img { display: block; width: 100%; height: auto; }
   .quem__texto { display: grid; gap: 1rem; justify-items: start; }
   .quem__texto h2, .quem__texto .lead { margin: 0; }
+  .aport { background: rgb(19 10 64); color: #d6d5df; }
+  .aport__inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .aport__texto { display: grid; gap: 1.1rem; justify-items: start; }
+  .aport .eyebrow { color: var(--creme); }
+  .aport h2 { color: #fff; margin: 0; }
+  .aport .lead { margin: 0; color: #d6d5df; }
+  .aport__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .aport__lista li { display: grid; grid-template-columns: 18px 1fr; gap: .6rem; align-items: start; }
+  .aport__lista :global(svg) { color: var(--creme); margin-top: .25rem; }
+  .aport__link { color: #fff; display: inline-flex; gap: .4rem; align-items: center; }
+  .aport__foto { margin: 0; box-shadow: var(--shadow-lg); }
+  .aport__foto img { display: block; width: 100%; height: auto; }
+  .compl { text-decoration: none; color: inherit; }
+  .compl img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fdfdfd; border-bottom: 1px solid var(--border); }
+  .compl h3, .compl p { margin: 0; }
+  .compl p { color: var(--text-muted); }
   .more { margin: 2.5rem 0 0; text-align: center; }
   @media (max-width: 900px) {
-    .hero__inner, .quem__inner { grid-template-columns: 1fr; }
+    .hero__inner, .quem__inner, .aport__inner { grid-template-columns: 1fr; }
     .quem__foto { max-width: 300px; }
     .stats { grid-template-columns: 1fr; }
     .stats div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--border); }

@@ -14,7 +14,7 @@ export const SITE = {
   url: 'https://proestruturas3d.com.br',
   tagline: 'Engenharia estrutural e softwares de cálculo',
   description:
-    'Engenheiro estrutural em Uberaba-MG: projeto estrutural em concreto armado, alvenaria estrutural, aço e fundações, laudos técnicos e softwares de cálculo. Atendimento em todo o Brasil.',
+    'Engenheiro estrutural em Uberaba-MG: projeto estrutural em concreto armado, alvenaria estrutural, aço e fundações, projetos complementares, laudos técnicos e softwares de cálculo. Atendimento em todo o Brasil.',
   locale: 'pt-BR',
 };
 
@@ -73,7 +73,8 @@ export const SOCIAL = [
 export const NAV = [
   { label: 'Softwares', href: '/softwares/' },
   { label: 'Sobre', href: '/sobre/' },
-  { label: 'Portfólio & Serviços', href: '/portfolio/' },
+  { label: 'Portfólio', href: '/portfolio/' },
+  { label: 'Complementares', href: '/projetos-complementares/' },
   { label: 'Blog', href: '/blog/' },
 ];
 

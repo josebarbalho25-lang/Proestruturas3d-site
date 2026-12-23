@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HireCta from '../components/HireCta.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappLink } from '../config/site';
+
+const escopo = [
+  { title: 'Água fria', text: 'Reservação, barrilete, prumadas e ramais, com isométrico de cada ambiente.' },
+  { title: 'Água quente', text: 'Aquecimento solar com boiler, circulação e pontos de consumo.' },
+  { title: 'Esgoto e águas pluviais', text: 'Ramais, ventilação, caixas e destino final, com as declividades indicadas.' },
+  { title: 'Piscinas', text: 'Estrutura, casa de máquinas, filtragem, retorno, hidromassagem e cascata.' },
+];
+
+const projetos = [
+  {
+    casa: 'casa-j', nome: 'Casa J', titulo: 'Hidrossanitário e piscina',
+    texto: 'Água fria, água quente com coletores solares, esgoto e as instalações da piscina, com casa de máquinas, hidromassagem e cascata.',
+    imagens: [
+      { src: '/images/projetos/casa-j/hidro-05-casa-de-maquinas.jpg', alt: 'Casa de máquinas da piscina em corte, com filtro, bombas e registros' },
+      { src: '/images/projetos/casa-j/hidro-06-retorno-hidro-cascata.jpg', alt: 'Isométrico do retorno, da hidromassagem e da cascata, com diâmetros e comprimentos' },
+      { src: '/images/projetos/casa-j/hidro-04-piscina.jpg', alt: 'Piscina e casa de máquinas com toda a tubulação' },
+      { src: '/images/projetos/casa-j/hidro-02-boiler-solar.jpg', alt: "Caixa d'água, boiler e coletores solares sobre a laje" },
+      { src: '/images/projetos/casa-j/hidro-01-rede-completa.jpg', alt: 'Rede completa de água fria e água quente da residência' },
+      { src: '/images/projetos/casa-j/hidro-03-esgoto.jpg', alt: 'Isométrico do esgoto, com a lista de conexões numerada' },
+    ],
+  },
+  {
+    casa: 'casa-r', nome: 'Casa R', titulo: 'Hidrossanitário com aquecimento solar',
+    texto: 'Rede de água fria e quente com boiler de 500 litros e circulação forçada nos coletores, esgoto e águas pluviais.',
+    imagens: [
+      { src: '/images/projetos/casa-r/hidro-02-rede-completa.jpg', alt: 'Rede completa de água fria e água quente, com coletores, boiler e reservatórios' },
+      { src: '/images/projetos/casa-r/hidro-01-aquecimento-solar.jpg', alt: 'Aquecimento solar com circulação forçada, boiler de 500 litros e sifão hidráulico' },
+      { src: '/images/projetos/casa-r/hidro-03-caixas-dagua.jpg', alt: "Interligação das caixas d'água, com extravasão e limpeza" },
+    ],
+  },
+  {
+    casa: 'casa-f', nome: 'Casa F', titulo: 'Hidrossanitário e piscina em blocos',
+    texto: 'Água fria com 4.000 litros de reservação, esgoto e águas pluviais. A piscina é de blocos de concreto armados e grauteados sobre radier.',
+    imagens: [
+      { src: '/images/projetos/casa-f/05-caixas-dagua.jpg', alt: "Isométrico das duas caixas d'água de 2.000 litros" },
+      { src: '/images/projetos/casa-f/06-isometricos-agua-fria.jpg', alt: 'Isométricos de água fria por ambiente' },
+      { src: '/images/projetos/casa-f/07-isometricos-esgoto.jpg', alt: 'Isométricos e detalhes de esgoto' },
+      { src: '/images/projetos/casa-f/piscina-01-isometrico.jpg', alt: 'Isométrico da piscina em blocos de concreto sobre o radier, com as medidas gerais' },
+      { src: '/images/projetos/casa-f/piscina-03-banco.jpg', alt: 'Banco interno da piscina, com a laje armada sobre blocos' },
+      { src: '/images/projetos/casa-f/piscina-04-quina.jpg', alt: 'Armadura horizontal na quina, fiada por fiada' },
+    ],
+  },
+];
+---
+<BaseLayout title="Projetos Complementares: Hidrossanitário e Piscinas" description="Projeto hidrossanitário de residências, aquecimento solar e piscinas, compatibilizado com a estrutura em 3D. Uberaba-MG e todo o Brasil.">
+  <section class="page-hero blueprint">
+    <div class="container">
+      <span class="eyebrow">Projetos complementares</span>
+      <h1>Estrutura e instalações no mesmo modelo</h1>
+      <p class="lead">Além do projeto estrutural, também realizo os projetos complementares. Com tudo modelado em 3D, as interferências com vigas e lajes aparecem no projeto, e não na obra.</p>
+      <div class="btn-row" style="margin-top:1.75rem">
+        <a class="btn btn--primary" href={whatsappLink('Olá! Vim pelo site e gostaria de um orçamento de projeto complementar.')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> Solicite um Orçamento</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Escopo</span><h2>O que entra no projeto</h2></div>
+      <dl class="escopo">
+        {escopo.map((e) => <div><dt>{e.title}</dt><dd>{e.text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  {projetos.map((p, i) => (
+    <section class:list={['section', i % 2 === 0 && 'section--soft']}>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{p.nome}</span>
+          <h2>{p.titulo}</h2>
+          <p class="lead">{p.texto}</p>
+        </div>
+        <div class="pranchas">
+          {p.imagens.map((m) => (
+            <a href={m.src} target="_blank" rel="noopener"><figure>
+              <img src={m.src} alt={m.alt} loading="lazy" />
+              <figcaption>{m.alt}</figcaption>
+            </figure></a>
+          ))}
+        </div>
+        <p class="mais"><a class="btn btn--outline" href={`/portfolio/${p.casa}/`}>Ver o projeto completo da {p.nome} <Icon name="arrow" /></a></p>
+      </div>
+    </section>
+  ))}
+  <HireCta />
+</BaseLayout>
+
+<style>
+  .escopo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0; border-top: 1px solid var(--border); }
+  .escopo div { padding: 1.25rem 1.5rem 0 0; }
+  .escopo div + div { padding-left: 1.5rem; border-left: 1px solid var(--border); }
+  .escopo dt { font-family: var(--font-titulo); text-transform: uppercase; color: var(--indigo); font-size: 1.1rem; }
+  .escopo dd { margin: .4rem 0 0; color: var(--text-muted); }
+  .pranchas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .pranchas a { text-decoration: none; color: inherit; }
+  .pranchas figure { margin: 0; height: 100%; background: #fdfdfd; border: 1px solid var(--border); display: grid; grid-template-rows: auto 1fr; }
+  .pranchas img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+  .pranchas figcaption { padding: .8rem 1rem; border-top: 1px solid var(--border); font-size: .9rem; color: var(--steel-600); }
+  .mais { margin: 2rem 0 0; }
+  @media (max-width: 860px) {
+    .escopo, .pranchas { grid-template-columns: 1fr 1fr; }
+    .escopo div, .escopo div + div { padding: 1rem 1rem 1rem 0; border-left: 0; }
+  }
+  @media (max-width: 560px) { .escopo, .pranchas { grid-template-columns: 1fr; } }
+</style>

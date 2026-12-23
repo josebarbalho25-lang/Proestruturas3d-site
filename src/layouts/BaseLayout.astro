@@ -13,7 +13,7 @@ interface Props {
 }
 const { title, description = SITE.description, type = 'website', image } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : `Projeto Estrutural e Laudos em Uberaba-MG | ${SITE.name}`;
-const ogImage = new URL(image ?? '/images/projetos/obra-contencao.jpg', Astro.site);
+const ogImage = new URL(image ?? '/images/fundos/predio-concreto.jpg', Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
