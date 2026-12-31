@@ -11,16 +11,28 @@ const zap = whatsappLink(s.buy.message);
 const F = '/images/softwares/a-port/';
 const partes = [
   {
-    titulo: 'Veja na hora o que passa e o que não passa',
-    texto: 'O A-PORT calcula a estrutura e dimensiona vigas, pilares, lajes, escadas e fundações. No modelo 3D, as peças que passam ficam verdes e as que não passam ficam vermelhas. Abra qualquer uma para ver todas as verificações.',
+    titulo: 'Análise e verificação de cada peça',
+    texto: 'O A-PORT calcula a estrutura e dimensiona vigas, pilares, lajes, escadas e fundações. Abra uma viga e veja na mesma tela a armação, a envoltória de momentos e todas as verificações.',
     itens: ['Pórtico espacial com vigas, pilares e lajes', 'Flechas com fissuração, fluência e retração do concreto', 'Estabilidade global, desaprumo e efeitos de segunda ordem', 'Análise da construção pavimento por pavimento'],
-    foto: 'situacao.webp', alt: 'Prédio de cinco pavimentos pintado de verde no A-PORT, com a contagem de vigas, pilares, lajes e fundações que passam',
+    foto: 'viga.webp', alt: 'Viga V1 aberta no A-PORT, com a armação, a envoltória de momento fletor e o quadro com oito verificações',
   },
   {
-    titulo: 'Vento pela NBR 6123:2023',
-    texto: 'Escolha a cidade e o programa busca a velocidade básica no mapa de isopletas. Depois, defina o relevo, a rugosidade do terreno e o grupo da edificação para obter as forças do vento.',
-    itens: ['Os 5.571 municípios do IBGE já cadastrados', 'Coeficiente de arrasto calculado pelas medidas do edifício', 'Combinações de ações geradas automaticamente'],
-    foto: 'vento.webp', alt: 'Janela de vento do A-PORT com o mapa de isopletas do Brasil e Uberaba marcada, velocidade básica de 35 m/s',
+    titulo: 'Armaduras em 3D',
+    texto: 'Veja as barras de vigas, pilares, lajes, escadas e fundações dentro do concreto, com uma cor para cada bitola. Fica mais fácil conferir o encontro das armaduras nos nós.',
+    itens: ['Barras longitudinais e estribos', 'Escolha quais peças mostrar', 'Você pode ajustar as barras que o programa calculou'],
+    foto: 'armadura-3d.webp', alt: 'Armaduras de vigas e pilares em 3D no A-PORT, com uma cor para cada bitola, de 5 a 16 mm',
+  },
+  {
+    titulo: 'Detalhamento e pranchas',
+    texto: 'O programa detalha cada peça, com posições, comprimentos e cortes, e monta as pranchas de formas, lajes, vigas, pilares e fundações, com carimbo e quadro de aço. Se você alterar o modelo, os desenhos acompanham.',
+    itens: ['Formatos de A4 a A0, em PDF e DXF', 'Cadernos de vigas e pilares por pavimento', 'Exportação das lajes armadas em IFC'],
+    foto: 'detalhamento.webp', alt: 'Detalhamento da viga V1 no A-PORT, com as posições N1 a N8, os comprimentos das barras, os estribos e o corte da seção',
+  },
+  {
+    titulo: 'Memória de cálculo completa',
+    texto: 'Cada peça tem um relatório com dados, armaduras, diagramas e verificações passo a passo, indicando o item da norma. Você confere de onde saiu cada número.',
+    itens: ['Relatórios de lajes, vigas, pilares, escadas e fundações', 'Resumo do edifício e tabela de cargas na fundação', 'Pronto para imprimir ou salvar em PDF'],
+    foto: 'conta-de-flexao.webp', alt: 'Trecho da memória de cálculo do A-PORT: posição da linha neutra e área de aço da armadura simples, com as fórmulas e os valores',
   },
   {
     titulo: 'Fundações no mesmo modelo',
@@ -32,23 +44,22 @@ const partes = [
     titulo: 'Escadas calculadas e detalhadas',
     texto: 'Escolha o tipo de escada e marque os pontos no modelo. O programa monta os degraus e os patamares, calcula e detalha as armaduras.',
     itens: ['Escadas retas, em L, em U e helicoidais', 'Plissadas ou com fundo liso', 'Degraus em balanço com viga central'],
-    foto: 'escadas.webp', alt: 'Três escadas em 3D no A-PORT: reta plissada, em U com patamar e helicoidal',
+    foto: 'escadas.webp', alt: 'Três escadas em 3D no A-PORT com as armaduras à vista: reta plissada, em U com patamar e helicoidal',
   },
   {
-    titulo: 'Pranchas montadas automaticamente',
-    texto: 'O programa monta as pranchas de formas, lajes, vigas, pilares e fundações, com carimbo e quadro de aço. Se você alterar o modelo, os desenhos acompanham.',
-    itens: ['Formatos de A4 a A0, em PDF e DXF', 'Cadernos de vigas e pilares por pavimento', 'Exportação das lajes armadas em IFC'],
-    foto: 'pranchas.webp', alt: 'Prancha A0 de formas montada no A-PORT, com a lista de treze pranchas ao lado',
-  },
-  {
-    titulo: 'Memória de cálculo completa',
-    texto: 'Cada peça tem um relatório com dados, armaduras, diagramas e verificações passo a passo, indicando o item da norma. Você confere de onde saiu cada número.',
-    itens: ['Relatórios de lajes, vigas, pilares, escadas e fundações', 'Resumo do edifício e tabela de cargas na fundação', 'Pronto para imprimir ou salvar em PDF'],
-    foto: 'relatorio.webp', alt: 'Relatório da viga V1 no A-PORT, com dados, armação e corte',
+    titulo: 'Vento pela NBR 6123:2023',
+    texto: 'Escolha a cidade e o programa busca a velocidade básica no mapa de isopletas. Depois, defina o relevo, a rugosidade do terreno e o grupo da edificação para obter as forças do vento.',
+    itens: ['Os 5.571 municípios do IBGE já cadastrados', 'Coeficiente de arrasto calculado pelas medidas do edifício', 'Combinações de ações geradas automaticamente'],
+    foto: 'vento.webp', alt: 'Janela de vento do A-PORT com o mapa de isopletas do Brasil e Uberaba marcada, velocidade básica de 35 m/s',
   },
 ];
+const mais = [
+  'Lajes maciças e treliçadas', 'Vigas-parede com aberturas', 'Pilares-parede', 'Diagramas e tensões em cascas',
+  'Análise de sólidos, com tensões e bielas', 'Estabilidade global pelo γz', 'Efeitos de segunda ordem (P-Δ)', 'Sondagem e molas de solo',
+  'Planta de formas e de vigotas', 'Planta de locação', 'Quadro de aço', 'Importação de DXF',
+];
 ---
-<BaseLayout title={s.name} description={`${s.name}: ${s.tagline}. Entre na lista de espera.`} image={`${F}situacao.webp`}>
+<BaseLayout title={s.name} description={`${s.name}: ${s.tagline}. Entre na lista de espera.`} image={`${F}armadura-3d.webp`}>
   <TopoAport />
 
   <section class="section" id="recursos">
@@ -68,6 +79,10 @@ const partes = [
             <a href={F + p.foto} target="_blank" rel="noopener"><img src={F + p.foto} alt={p.alt} width="1600" height="900" loading="lazy" /></a>
           </article>
         ))}
+      </div>
+      <div class="mais">
+        <h3>E tem mais</h3>
+        <ul>{mais.map((m) => <li><Icon name="check" size={18} /> <span>{m}</span></li>)}</ul>
       </div>
     </div>
   </section>
@@ -116,6 +131,11 @@ const partes = [
   .parte li { display: grid; grid-template-columns: 18px 1fr; gap: .6rem; }
   .parte li :global(svg) { margin-top: .3rem; color: var(--indigo-2); }
   .parte img { width: 100%; height: auto; box-shadow: var(--shadow-lg); border-radius: var(--radius); }
+  .mais { margin-top: clamp(3rem, 7vw, 5.5rem); padding-top: 2rem; border-top: 1px solid var(--border); }
+  .mais h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
+  .mais ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+  .mais li { display: grid; grid-template-columns: 18px 1fr; gap: .6rem; }
+  .mais li :global(svg) { margin-top: .3rem; color: var(--indigo-2); }
   .regua { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
   .regua dl { margin: 0; display: grid; }
   .regua dl div { display: grid; grid-template-columns: 7.5rem 1fr; align-items: baseline; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid rgb(19 10 64 / 18%); }
