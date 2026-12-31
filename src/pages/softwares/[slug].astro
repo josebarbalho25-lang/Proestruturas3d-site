@@ -9,7 +9,8 @@ import { SOFTWARES, type Software } from '../../config/softwares';
 import { LOJA } from '../../config/api';
 
 export function getStaticPaths() {
-  return SOFTWARES.map((software) => ({ params: { slug: software.id }, props: { software } }));
+  // O A-PORT tem página própria (a-port.astro).
+  return SOFTWARES.filter((software) => software.id !== 'a-port').map((software) => ({ params: { slug: software.id }, props: { software } }));
 }
 interface Props { software: Software }
 const { software: s } = Astro.props;

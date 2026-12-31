@@ -1,0 +1,185 @@
+---
+/**
+ * Topo da página do A-PORT: o prédio se monta conforme a página rola.
+ * São quadros prontos (scripts/a-port-topo/gerar.mjs), trocados num canvas: não usa WebGL.
+ * A geometria e o diagrama de momento são de um modelo calculado no próprio A-PORT.
+ * Sem JavaScript, com "reduzir movimento" ou com economia de dados, fica a imagem parada.
+ */
+import Icon from '../Icon.astro';
+import { whatsappLink } from '../../config/site';
+import { SOFTWARES } from '../../config/softwares';
+const espera = SOFTWARES.find((s) => s.id === 'a-port')!.buy;
+const zap = whatsappLink(espera.message);
+const QUADROS = 60;
+const PASTA = '/images/softwares/a-port/topo';
+const etapas = [
+  { titulo: 'Tudo começa nos eixos', texto: 'Sapatas, blocos sobre estacas e pilares são lançados no mesmo modelo, com a arquitetura em DXF servindo de guia.' },
+  { titulo: 'As vigas fecham o pórtico', texto: 'Cada viga se prende ao eixo do pilar, e o encontro já vai resolvido para o cálculo.' },
+  { titulo: 'As lajes trabalham junto', texto: 'Maciças ou treliçadas, elas entram no mesmo pórtico espacial, com as vigas e os pilares.' },
+  { titulo: 'E o motor calcula', texto: 'As cores mostram o momento fletor que o A-PORT calculou para este prédio.', conta: true },
+];
+---
+<section class="topo" id="topo-aport" data-pasta={PASTA} data-quadros={QUADROS} aria-label="Apresentação do A-PORT">
+  <script is:inline>
+    (function (s) {
+      var c = navigator.connection;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(c && c.saveData)) s.classList.add('anda');
+    })(document.getElementById('topo-aport'));
+  </script>
+  <div class="palco">
+    <div class="camada malha" data-camada="-6" aria-hidden="true"></div>
+    <div class="camada cruzes" data-camada="-24" aria-hidden="true"></div>
+
+    <div class="cena">
+      <canvas width="900" height="900" aria-hidden="true"></canvas>
+      <img class="parada" src={`${PASTA}/g/${QUADROS - 1}.webp`} width="900" height="900" loading="lazy"
+        alt="Prédio de cinco pavimentos em pórtico espacial, com o diagrama de momento fletor das vigas em cores" />
+    </div>
+
+    <div class="textos">
+      <div class="etapa etapa--titulo">
+        <span class="eyebrow">Em desenvolvimento</span>
+        <h1>A-PORT</h1>
+        <p>A estrutura de concreto inteira num só modelo: lançamento, cálculo, dimensionamento e pranchas.</p>
+        <a class="btn btn--primary" href={zap} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {espera.label}</a>
+      </div>
+      {etapas.map((e) => (
+        <div class="etapa">
+          <h2>{e.titulo}</h2>
+          <p>{e.texto}</p>
+          {e.conta && (
+            <dl class="conta">
+              <div><dt>Soma das cargas</dt><dd>6.091,46 kN</dd></div>
+              <div><dt>Soma das reações</dt><dd>6.091,46 kN</dd></div>
+            </dl>
+          )}
+        </div>
+      ))}
+      <div class="etapa etapa--fim">
+        <h2>Seja avisado primeiro</h2>
+        <p>Toque no botão, envie a mensagem que já vai pronta e você entra na lista.</p>
+        <a class="btn btn--primary" href={zap} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {espera.label}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const topo = document.querySelector<HTMLElement>('#topo-aport.anda');
+  if (topo) {
+    gsap.registerPlugin(ScrollTrigger);
+    const total = Number(topo.dataset.quadros);
+    const estreita = matchMedia('(max-width: 860px)').matches;
+    const pasta = `${topo.dataset.pasta}/${estreita ? 'p' : 'g'}/`;
+    const passo = estreita ? 2 : 1; // no celular, metade dos quadros
+    const canvas = topo.querySelector('canvas')!;
+    const lado = estreita ? 520 : 900;
+    canvas.width = canvas.height = lado;
+    const ctx = canvas.getContext('2d')!;
+    const prontos: (HTMLImageElement | undefined)[] = [];
+    let querido = 0;
+    let naTela = -1;
+
+    // Enquanto o quadro certo não chega, vale o mais perto que já chegou.
+    const desenhar = () => {
+      let melhor = -1;
+      for (let d = 0; d < total && melhor < 0; d++) {
+        if (prontos[querido - d]) melhor = querido - d;
+        else if (prontos[querido + d]) melhor = querido + d;
+      }
+      if (melhor < 0 || melhor === naTela) return;
+      naTela = melhor;
+      ctx.clearRect(0, 0, lado, lado);
+      ctx.drawImage(prontos[melhor]!, 0, 0, lado, lado);
+    };
+
+    // Do grosso para o fino: a sequência já funciona com os primeiros quadros.
+    const ordem: number[] = [];
+    for (const salto of [12, 6, 2, 1]) {
+      for (let i = 0; i < total; i += salto) if (i % passo === 0 && !ordem.includes(i)) ordem.push(i);
+    }
+    if (!ordem.includes(total - 1)) ordem.splice(1, 0, total - 1);
+    const buscar = async () => {
+      for (let i = ordem.shift(); i !== undefined; i = ordem.shift()) {
+        const img = new Image();
+        img.src = `${pasta}${String(i).padStart(2, '0')}.webp`;
+        try { await img.decode(); prontos[i] = img; desenhar(); } catch { /* quadro que falhou: fica o vizinho */ }
+      }
+    };
+    for (let k = 0; k < 4; k++) void buscar();
+
+    const linha = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: topo, start: 'top top', end: 'bottom bottom', scrub: 0.4 },
+      onUpdate: () => { querido = Math.round((linha.progress() * (total - 1)) / passo) * passo; if (linha.progress() > 0.99) querido = total - 1; desenhar(); },
+    });
+    linha.to({}, { duration: 1 }, 0);
+
+    for (const c of topo.querySelectorAll<HTMLElement>('[data-camada]')) {
+      linha.fromTo(c, { yPercent: 0 }, { yPercent: Number(c.dataset.camada), duration: 1 }, 0);
+    }
+
+    // [entra, sai] de cada texto, na mesma régua dos quadros.
+    const VEZ = [[0, 0.07], [0.1, 0.26], [0.29, 0.45], [0.48, 0.65], [0.7, 0.87], [0.91, 1]];
+    topo.querySelectorAll<HTMLElement>('.etapa').forEach((t, i) => {
+      const [entra, sai] = VEZ[i]!;
+      if (i > 0) linha.fromTo(t, { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: 0.03, immediateRender: true }, entra);
+      if (sai < 1) linha.to(t, { autoAlpha: 0, y: -46, duration: 0.03 }, sai);
+    });
+  }
+</script>
+
+<style>
+  .topo { background: #120a3a; color: #dedcf0; }
+  .palco { position: relative; overflow: hidden; }
+  .topo h1, .topo h2 { color: #fff; margin: 0; }
+  .topo h1 { font-size: clamp(3.4rem, 8vw, 6.4rem); line-height: .95; }
+  .topo h2 { font-size: clamp(1.9rem, 3.8vw, 3rem); }
+  .topo p { margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); max-width: 34ch; }
+  .topo .eyebrow { color: var(--creme); margin: 0; }
+  .etapa { display: grid; gap: 1.1rem; justify-items: start; align-content: start; }
+  .conta { display: flex; gap: 2rem; margin: 0; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 20%); }
+  .conta dt { font-size: .85rem; color: #b8b4d6; }
+  .conta dd { margin: 0; font-weight: 700; font-size: 1.2rem; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .malha {
+    position: absolute; inset: 0 0 -12% 0;
+    background-image: linear-gradient(rgb(150 140 220 / 17%) 1px, transparent 1px), linear-gradient(90deg, rgb(150 140 220 / 17%) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse at 65% 50%, #000 20%, transparent 75%);
+  }
+  .cruzes {
+    display: none; position: absolute; mask-image: linear-gradient(90deg, transparent 42%, #000 52%); inset: 0 0 -45% 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cpath d='M130 121v18M121 130h18' stroke='%23f9dc6a' stroke-opacity='.5'/%3E%3C/svg%3E");
+  }
+  .cena { position: relative; width: min(100%, 620px); margin-inline: auto; }
+  .cena canvas { display: none; }
+  .cena img { width: 100%; height: auto; }
+
+  /* parada: imagem e textos, um embaixo do outro */
+  .textos { position: relative; width: min(var(--container), 100% - 2.5rem); margin-inline: auto; padding: 1rem 0 4rem; display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+
+  /* andando */
+  .anda { height: 560vh; }
+  .anda .palco { position: sticky; top: 72px; height: calc(100vh - 72px); height: calc(100svh - 72px); }
+  .anda .cruzes { display: block; }
+  .anda .cena canvas { display: block; width: 100%; height: 100%; mask-image: linear-gradient(#000 86%, transparent); }
+  .anda .cena .parada { display: none; }
+  .anda .cena { position: absolute; right: max(1rem, calc(50% - var(--container) / 2 - 40px)); top: 50%; width: min(58vw, 96svh - 72px, 860px); aspect-ratio: 1; transform: translateY(-50%); margin: 0; }
+  .anda .textos { position: absolute; inset: 0; padding: 0; display: block; pointer-events: none; }
+  .anda .etapa { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: min(40%, 470px); will-change: transform, opacity; }
+  .anda .etapa a { pointer-events: auto; }
+  .anda .etapa:not(:first-child) { visibility: hidden; }
+
+  @media (max-width: 860px) {
+    .anda { height: 460vh; }
+    .anda .cruzes { display: none; }
+    .anda .cena { left: 50%; right: auto; top: 0; width: min(100vw, 58svh); transform: translateX(-50%); }
+    .anda .etapa { top: auto; bottom: 5.5rem; translate: none; width: 100%; gap: .8rem; }
+    .anda .etapa--titulo { bottom: 5.5rem; }
+    .topo h1 { font-size: 3.4rem; }
+  }
+</style>
