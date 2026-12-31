@@ -109,7 +109,6 @@ const etapas = [
         try { await img.decode(); prontos[i] = img; desenhar(); } catch { /* quadro que falhou: fica o vizinho */ }
       }
     };
-    for (let k = 0; k < 4; k++) void buscar();
 
     const linha = gsap.timeline({
       defaults: { ease: 'none' },
@@ -128,6 +127,14 @@ const etapas = [
       const [entra, sai] = VEZ[i]!;
       if (i > 0) linha.fromTo(t, { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: 0.03, immediateRender: true }, entra);
       if (sai < 1) linha.to(t, { autoAlpha: 0, y: -46, duration: 0.03 }, sai);
+    });
+
+    // Nenhum quadro chegou: volta para a imagem parada, com todos os textos à vista.
+    void Promise.all([1, 2, 3, 4].map(buscar)).then(() => {
+      if (prontos.some(Boolean)) return;
+      linha.scrollTrigger?.kill();
+      linha.revert();
+      topo.classList.remove('anda');
     });
   }
 </script>
