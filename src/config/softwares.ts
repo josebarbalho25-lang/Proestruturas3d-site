@@ -367,15 +367,15 @@ export const SOFTWARES: Software[] = [
   {
     id: 'a-port',
     name: 'A-PORT',
-    tagline: 'Análise e dimensionamento de edifícios em 3D: pórticos e cascas',
+    tagline: 'Cálculo, dimensionamento e detalhamento de edifícios de concreto armado em 3D',
     description:
-      'Lançamento, análise, dimensionamento e detalhamento de estruturas de concreto em um único modelo 3D. Vigas e pilares em pórtico espacial, lajes e paredes em elementos de casca, e um motor de cálculo próprio, conferido em mais de 260 casos de referência.',
+      'Lance, calcule, dimensione e detalhe a estrutura de concreto armado em um único modelo 3D, das fundações às pranchas, com motor de cálculo próprio.',
     features: [
-      'Pórtico espacial com lajes, paredes e escadas em elementos de casca',
-      'Dimensionamento e detalhamento de vigas, pilares e lajes maciças e treliçadas',
-      'Armadura em 3D, com cada barra na forma e na posição de projeto',
-      'Análise por fases de construção, pavimento por pavimento',
-      'Flecha de vigas e lajes com o concreto fissurado',
+      'Vigas, pilares, lajes e escadas calculados em um único modelo',
+      'Dimensionamento de vigas, pilares e lajes maciças e treliçadas',
+      'Armaduras em 3D, na posição em que serão executadas',
+      'Análise da construção pavimento por pavimento',
+      'Flechas de vigas e lajes considerando a fissuração',
       'Vento NBR 6123:2023 com mapa de isopletas e busca pelos 5.571 municípios do IBGE',
       'Combinações automáticas, desaprumo, segunda ordem e relatório de estabilidade global',
       'Sapatas e blocos sobre estacas, com a sondagem no modelo',
@@ -393,7 +393,7 @@ export const SOFTWARES: Software[] = [
     monogram: 'AP',
     logo: '/images/softwares/a-port.svg',
     // As telas ficam na página própria: src/pages/softwares/a-port.astro
-    deliveryNote: 'Em desenvolvimento. Quem está na lista de espera é avisado primeiro.',
+    deliveryNote: 'Em desenvolvimento. Entre na lista de espera para ser avisado do lançamento.',
     buy: {
       mode: 'whatsapp',
       message: 'Oi, eu gostaria de entrar na lista de espera do A-PORT.',

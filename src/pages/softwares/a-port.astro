@@ -11,39 +11,39 @@ const zap = whatsappLink(s.buy.message);
 const F = '/images/softwares/a-port/';
 const partes = [
   {
-    titulo: 'Do modelo ao passa ou não passa',
-    texto: 'Rodou, a obra inteira se pinta: verde passa, vermelho não passa. Vigas, pilares, lajes, escadas e fundações são dimensionados no fim da análise, e cada peça abre o quadro das suas verificações.',
-    itens: ['Pórtico espacial com as lajes trabalhando junto', 'Flecha com o concreto fissurado, fluência e retração', 'Estabilidade global, desaprumo e segunda ordem', 'Obra calculada piso a piso, na ordem em que sobe'],
+    titulo: 'Veja na hora o que passa e o que não passa',
+    texto: 'O A-PORT calcula a estrutura e dimensiona vigas, pilares, lajes, escadas e fundações. No modelo 3D, as peças que passam ficam verdes e as que não passam ficam vermelhas. Abra qualquer uma para ver todas as verificações.',
+    itens: ['Pórtico espacial com vigas, pilares e lajes', 'Flechas com fissuração, fluência e retração do concreto', 'Estabilidade global, desaprumo e efeitos de segunda ordem', 'Análise da construção pavimento por pavimento'],
     foto: 'situacao.webp', alt: 'Prédio de cinco pavimentos pintado de verde no A-PORT, com a contagem de vigas, pilares, lajes e fundações que passam',
   },
   {
     titulo: 'Vento pela NBR 6123:2023',
-    texto: 'Escolha a cidade e a velocidade básica sai do mapa de isopletas. Relevo, rugosidade, grupo e fachada vêm em seguida, um passo de cada vez.',
-    itens: ['Busca pelos 5.571 municípios do IBGE', 'Coeficiente de arrasto lido do ábaco, com as medidas do modelo', 'Combinações montadas pelo programa'],
+    texto: 'Escolha a cidade e o programa busca a velocidade básica no mapa de isopletas. Depois, defina o relevo, a rugosidade do terreno e o grupo da edificação para obter as forças do vento.',
+    itens: ['Os 5.571 municípios do IBGE já cadastrados', 'Coeficiente de arrasto calculado pelas medidas do edifício', 'Combinações de ações geradas automaticamente'],
     foto: 'vento.webp', alt: 'Janela de vento do A-PORT com o mapa de isopletas do Brasil e Uberaba marcada, velocidade básica de 35 m/s',
   },
   {
-    titulo: 'Fundação no mesmo modelo',
-    texto: 'Sapatas e blocos sobre estacas nascem no pé dos pilares e se dimensionam com as cargas da própria análise. A sondagem entra metro a metro e vira mola de solo.',
-    itens: ['Sapata, bloco sobre estacas e a estaca', 'Divisa com viga alavanca', 'Estaca executada fora do lugar: informe onde ela ficou e o bloco é verificado de novo'],
+    titulo: 'Fundações no mesmo modelo',
+    texto: 'Lance sapatas e blocos sobre estacas nos pilares e dimensione com as cargas que vêm da análise, sem digitar nada de novo. Com os dados da sondagem, o programa considera o solo como molas.',
+    itens: ['Sapatas, estacas e blocos sobre estacas', 'Fundação de divisa com viga alavanca', 'Estaca executada fora da posição: informe o desvio e o bloco é verificado novamente'],
     foto: 'sapata.webp', alt: 'Detalhe de uma sapata no A-PORT, em planta e cortes, com as barras cotadas',
   },
   {
-    titulo: 'Escadas prontas',
-    texto: 'Dois ou três cliques e a escada está no modelo, com degraus, patamar, cálculo, armadura e vistas.',
-    itens: ['Reta, em L, em U e helicoidal', 'Plissada ou de fundo liso', 'Degraus em balanço com viga central'],
+    titulo: 'Escadas calculadas e detalhadas',
+    texto: 'Escolha o tipo de escada e marque os pontos no modelo. O programa monta os degraus e os patamares, calcula e detalha as armaduras.',
+    itens: ['Escadas retas, em L, em U e helicoidais', 'Plissadas ou com fundo liso', 'Degraus em balanço com viga central'],
     foto: 'escadas.webp', alt: 'Três escadas em 3D no A-PORT: reta plissada, em U com patamar e helicoidal',
   },
   {
-    titulo: 'Pranchas montadas pelo programa',
-    texto: 'Formas, lajes, vigas, pilares e fundações vão para a folha com carimbo e quadro de aço. Mudou a viga, a prancha muda junto.',
-    itens: ['Do A4 ao A0, em PDF e DXF', 'Caderno por pavimento', 'Lajes armadas em IFC'],
+    titulo: 'Pranchas montadas automaticamente',
+    texto: 'O programa monta as pranchas de formas, lajes, vigas, pilares e fundações, com carimbo e quadro de aço. Se você alterar o modelo, os desenhos acompanham.',
+    itens: ['Formatos de A4 a A0, em PDF e DXF', 'Cadernos de vigas e pilares por pavimento', 'Exportação das lajes armadas em IFC'],
     foto: 'pranchas.webp', alt: 'Prancha A0 de formas montada no A-PORT, com a lista de treze pranchas ao lado',
   },
   {
-    titulo: 'A conta toda, aberta',
-    texto: 'Cada peça tem o seu relatório: dados, armação, diagramas e as verificações passo a passo, com o item da norma.',
-    itens: ['Lajes, vigas, pilares, escadas e fundações', 'Resumo do edifício e cargas na fundação', 'Pronto para imprimir ou salvar em PDF'],
+    titulo: 'Memória de cálculo completa',
+    texto: 'Cada peça tem um relatório com dados, armaduras, diagramas e verificações passo a passo, indicando o item da norma. Você confere de onde saiu cada número.',
+    itens: ['Relatórios de lajes, vigas, pilares, escadas e fundações', 'Resumo do edifício e tabela de cargas na fundação', 'Pronto para imprimir ou salvar em PDF'],
     foto: 'relatorio.webp', alt: 'Relatório da viga V1 no A-PORT, com dados, armação e corte',
   },
 ];
@@ -54,8 +54,8 @@ const partes = [
   <section class="section" id="recursos">
     <div class="container">
       <div class="section-head">
-        <h2>O que ele já faz</h2>
-        <p class="lead">Telas da versão de trabalho, com um prédio de exemplo calculado no próprio programa.</p>
+        <h2>O que o A-PORT faz</h2>
+        <p class="lead">As imagens são da versão em desenvolvimento, com exemplos calculados no próprio programa.</p>
       </div>
       <div class="partes">
         {partes.map((p) => (
@@ -75,13 +75,13 @@ const partes = [
   <section class="section concreto--claro" id="validacao">
     <div class="container regua">
       <div>
-        <h2>O motor é próprio, e foi posto à prova</h2>
-        <p class="lead">Rodamos 272 casos com resposta conhecida: fórmulas exatas, livros, trabalhos publicados e outros programas. Vão da viga simples a prédios com núcleo, reservatórios e cascas.</p>
+        <h2>Motor de cálculo próprio, testado em 272 casos</h2>
+        <p class="lead">Comparamos os resultados com fórmulas exatas, livros, artigos técnicos e outros programas. Os testes vão de vigas simples a prédios, reservatórios e cascas.</p>
       </div>
       <dl>
-        <div><dt>batem com a referência, dentro da tolerância de cada caso</dt><dd>262</dd></div>
-        <div><dt>passam da carga de flambagem, e o motor recusa como deve</dt><dd>2</dd></div>
-        <div><dt>têm limite conhecido e anotado</dt><dd>8</dd></div>
+        <div><dt>casos com resultado igual ao da referência, dentro da tolerância</dt><dd>262</dd></div>
+        <div><dt>casos acima da carga de flambagem, que o programa recusa, como deve ser</dt><dd>2</dd></div>
+        <div><dt>casos com diferença ou limitação já identificada</dt><dd>8</dd></div>
       </dl>
     </div>
   </section>
@@ -90,7 +90,7 @@ const partes = [
     <div class="container espera__inner">
       <div>
         <h2>Lista de espera do A-PORT</h2>
-        <p>O programa ainda está em desenvolvimento. Quem está na lista fica sabendo primeiro, em um grupo no WhatsApp.</p>
+        <p>Quer usar o A-PORT assim que ele for lançado? Envie a mensagem e acompanhe as novidades pelo nosso grupo no WhatsApp.</p>
       </div>
       <a class="btn btn--primary" href={zap} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {s.buy.label}</a>
     </div>

@@ -13,10 +13,10 @@ const zap = whatsappLink(espera.message);
 const QUADROS = 60;
 const PASTA = '/images/softwares/a-port/topo';
 const etapas = [
-  { titulo: 'Tudo começa nos eixos', texto: 'Sapatas, blocos sobre estacas e pilares são lançados no mesmo modelo, com a arquitetura em DXF servindo de guia.' },
-  { titulo: 'As vigas fecham o pórtico', texto: 'Cada viga se prende ao eixo do pilar, e o encontro já vai resolvido para o cálculo.' },
-  { titulo: 'As lajes trabalham junto', texto: 'Maciças ou treliçadas, elas entram no mesmo pórtico espacial, com as vigas e os pilares.' },
-  { titulo: 'E o motor calcula', texto: 'As cores mostram o momento fletor que o A-PORT calculou para este prédio.', conta: true },
+  { titulo: 'Lance a fundação e os pilares', texto: 'Importe a arquitetura em DXF e lance a estrutura por cima dela. Sapatas, blocos sobre estacas e pilares ficam no mesmo modelo.' },
+  { titulo: 'Depois, as vigas', texto: 'O programa liga cada viga ao eixo do pilar e prepara esse encontro para o cálculo.' },
+  { titulo: 'E as lajes', texto: 'Lajes maciças e treliçadas são calculadas junto com as vigas e os pilares, em um único pórtico espacial.' },
+  { titulo: 'Calcule o edifício', texto: 'As cores mostram o momento fletor nas vigas deste prédio, calculado no A-PORT.', conta: true },
 ];
 ---
 <section class="topo" id="topo-aport" data-pasta={PASTA} data-quadros={QUADROS} aria-label="Apresentação do A-PORT">
@@ -40,7 +40,7 @@ const etapas = [
       <div class="etapa etapa--titulo">
         <span class="eyebrow">Em desenvolvimento</span>
         <h1>A-PORT</h1>
-        <p>A estrutura de concreto inteira num só modelo: lançamento, cálculo, dimensionamento e pranchas.</p>
+        <p>Programa de cálculo estrutural para edifícios de concreto armado. Lance, calcule, dimensione e gere as pranchas em um único modelo 3D.</p>
         <a class="btn btn--primary" href={zap} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {espera.label}</a>
       </div>
       {etapas.map((e) => (
@@ -56,8 +56,8 @@ const etapas = [
         </div>
       ))}
       <div class="etapa etapa--fim">
-        <h2>Seja avisado primeiro</h2>
-        <p>Toque no botão, envie a mensagem que já vai pronta e você entra na lista.</p>
+        <h2>Entre na lista de espera</h2>
+        <p>O A-PORT ainda está em desenvolvimento. Envie a mensagem pelo WhatsApp e avisamos você assim que ele for lançado.</p>
         <a class="btn btn--primary" href={zap} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {espera.label}</a>
       </div>
     </div>
