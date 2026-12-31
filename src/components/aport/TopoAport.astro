@@ -177,16 +177,21 @@ const etapas = [
   .anda .cena .parada { display: none; }
   .anda .cena { position: absolute; right: max(1rem, calc(50% - var(--container) / 2 - 40px)); top: 50%; width: min(58vw, 96svh - 72px, 860px); aspect-ratio: 1; transform: translateY(-50%); margin: 0; }
   .anda .textos { position: absolute; inset: 0; padding: 0; display: block; pointer-events: none; }
-  .anda .etapa { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: min(40%, 470px); will-change: transform, opacity; }
+  .anda .etapa { position: absolute; left: 0; top: 0; bottom: 0; align-content: center; width: min(40%, 470px); will-change: transform, opacity; }
   .anda .etapa a { pointer-events: auto; }
   .anda .etapa:not(:first-child) { visibility: hidden; }
 
   @media (max-width: 860px) {
     .anda { height: 460vh; }
     .anda .cruzes { display: none; }
-    .anda .cena { left: 50%; right: auto; top: 0; width: min(100vw, 58svh); transform: translateX(-50%); }
-    .anda .etapa { top: auto; bottom: 5.5rem; translate: none; width: 100%; gap: .8rem; }
+    .anda .cena { left: 50%; right: auto; top: 0; width: min(100vw, 100svh - 435px); transform: translateX(-50%); }
+    .anda .etapa { top: auto; bottom: 5.5rem; width: 100%; gap: .8rem; }
     .anda .etapa--titulo { bottom: 5.5rem; }
     .topo h1 { font-size: 3.4rem; }
+  }
+  /* celular baixo: o botão desce para o lado do WhatsApp e sobra lugar para o prédio */
+  @media (max-width: 860px) and (max-height: 720px) {
+    .anda .cena { width: min(100vw, max(100svh - 375px, 180px)); }
+    .anda .etapa--titulo, .anda .etapa--fim { bottom: 1.6rem; }
   }
 </style>
