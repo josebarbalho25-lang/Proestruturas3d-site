@@ -182,6 +182,7 @@ const mais = [
   .aco { position: relative; background: #0e131e; color: #d5d9e4; }
   .aco :global(.aco__fundo) { position: absolute; inset: 0; }
   .aco :global(.aco__fundo)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(11 14 21 / 90%), rgb(11 14 21 / 35%) 30%, transparent 50%); pointer-events: none; }
+  @media (min-width: 861px) { .aco :global(.aco__fundo)::after { background: radial-gradient(ellipse 62% 46% at 20% 100%, rgb(11 14 21 / 94%) 35%, transparent), linear-gradient(0deg, rgb(11 14 21 / 85%), rgb(11 14 21 / 25%) 30%, transparent 45%); } }
   .aco__texto { position: relative; min-height: min(56vw, 860px); display: flex; flex-direction: column; justify-content: flex-end; padding-block: 2.5rem; pointer-events: none; }
   .aco__texto h2 { margin-bottom: .35em; }
   .aco__texto p { margin: 0; max-width: 56ch; }
