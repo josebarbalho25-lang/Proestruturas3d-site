@@ -1,7 +1,10 @@
 ---
-/** Página do A-PORT: topo animado, o que o programa faz, validação e lista de espera (WhatsApp). */
+/**
+ * Página do A-PORT. A estrutura da abertura é um prédio fictício, calculado no próprio programa.
+ * Os trechos saem da bancada de filmagem do A-PORT; as fotos, da janela do programa.
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import TopoAport from '../../components/aport/TopoAport.astro';
+import Trecho from '../../components/aport/Trecho.astro';
 import Icon from '../../components/Icon.astro';
 import { whatsappLink } from '../../config/site';
 import { SOFTWARES } from '../../config/softwares';
@@ -9,95 +12,111 @@ const s = SOFTWARES.find((o) => o.id === 'a-port')!;
 const others = SOFTWARES.filter((o) => o.id !== s.id);
 const zap = whatsappLink(s.buy.message);
 const F = '/images/softwares/a-port/';
-const partes = [
-  {
-    titulo: 'Análise e verificação de cada peça',
-    texto: 'O A-PORT calcula a estrutura e dimensiona vigas, pilares, lajes, escadas e fundações. Abra uma viga e veja na mesma tela a armação, a envoltória de momentos e todas as verificações.',
-    itens: ['Pórtico espacial com vigas, pilares e lajes', 'Flechas com fissuração, fluência e retração do concreto', 'Estabilidade global, desaprumo e efeitos de segunda ordem', 'Análise da construção pavimento por pavimento'],
-    foto: 'viga.webp', alt: 'Viga V1 aberta no A-PORT, com a armação, a envoltória de momento fletor e o quadro com oito verificações',
-  },
-  {
-    titulo: 'Armaduras em 3D',
-    texto: 'Veja as barras de vigas, pilares, lajes, escadas e fundações dentro do concreto, com uma cor para cada bitola. Fica mais fácil conferir o encontro das armaduras nos nós.',
-    itens: ['Barras longitudinais e estribos', 'Escolha quais peças mostrar', 'Você pode ajustar as barras que o programa calculou'],
-    foto: 'armadura-3d.webp', alt: 'Armaduras de vigas e pilares em 3D no A-PORT, com uma cor para cada bitola, de 5 a 16 mm',
-  },
-  {
-    titulo: 'Detalhamento e pranchas',
-    texto: 'O programa detalha cada peça, com posições, comprimentos e cortes, e monta as pranchas de formas, lajes, vigas, pilares e fundações, com carimbo e quadro de aço. Se você alterar o modelo, os desenhos acompanham.',
-    itens: ['Formatos de A4 a A0, em PDF e DXF', 'Cadernos de vigas e pilares por pavimento', 'Exportação das lajes armadas em IFC'],
-    foto: 'detalhamento.webp', alt: 'Detalhamento da viga V1 no A-PORT, com as posições N1 a N8, os comprimentos das barras, os estribos e o corte da seção',
-  },
-  {
-    titulo: 'Memória de cálculo completa',
-    texto: 'Cada peça tem um relatório com dados, armaduras, diagramas e verificações passo a passo, indicando o item da norma. Você confere de onde saiu cada número.',
-    itens: ['Relatórios de lajes, vigas, pilares, escadas e fundações', 'Resumo do edifício e tabela de cargas na fundação', 'Pronto para imprimir ou salvar em PDF'],
-    foto: 'conta-de-flexao.webp', alt: 'Trecho da memória de cálculo do A-PORT: posição da linha neutra e área de aço da armadura simples, com as fórmulas e os valores',
-  },
-  {
-    titulo: 'Fundações no mesmo modelo',
-    texto: 'Lance sapatas e blocos sobre estacas nos pilares e dimensione com as cargas que vêm da análise, sem digitar nada de novo. Com os dados da sondagem, o programa considera o solo como molas.',
-    itens: ['Sapatas, estacas e blocos sobre estacas', 'Fundação de divisa com viga alavanca', 'Estaca executada fora da posição: informe o desvio e o bloco é verificado novamente'],
-    foto: 'sapata.webp', alt: 'Detalhe de uma sapata no A-PORT, em planta e cortes, com as barras cotadas',
-  },
-  {
-    titulo: 'Escadas calculadas e detalhadas',
-    texto: 'Escolha o tipo de escada e marque os pontos no modelo. O programa monta os degraus e os patamares, calcula e detalha as armaduras.',
-    itens: ['Escadas retas, em L, em U e helicoidais', 'Plissadas ou com fundo liso', 'Degraus em balanço com viga central'],
-    foto: 'escadas.webp', alt: 'Três escadas em 3D no A-PORT com as armaduras à vista: reta plissada, em U com patamar e helicoidal',
-  },
-  {
-    titulo: 'Vento pela NBR 6123:2023',
-    texto: 'Escolha a cidade e o programa busca a velocidade básica no mapa de isopletas. Depois, defina o relevo, a rugosidade do terreno e o grupo da edificação para obter as forças do vento.',
-    itens: ['Os 5.571 municípios do IBGE já cadastrados', 'Coeficiente de arrasto calculado pelas medidas do edifício', 'Combinações de ações geradas automaticamente'],
-    foto: 'vento.webp', alt: 'Janela de vento do A-PORT com o mapa de isopletas do Brasil e Uberaba marcada, velocidade básica de 35 m/s',
-  },
+/** o que passa na abertura, com o segundo em que cada parte entra */
+const passos = [['Estrutura', 0], ['Momentos', 3.3], ['Lajes', 6.5], ['Deformada', 8.9]] as const;
+const cadaUm = [
+  { foto: 'fundacao', titulo: 'Fundações', texto: 'Sapatas e blocos de 1 a 12 estacas, com a sondagem no modelo. Divisa com viga alavanca e estaca executada fora do lugar.', alt: 'Sapatas e blocos sobre estacas de um prédio em 3D, com o aço de cada peça à vista' },
+  { foto: 'escadas', titulo: 'Escadas', texto: 'Retas, em L, em U e helicoidais, plissadas ou com fundo liso, e degraus em balanço com viga central.', alt: 'Escada helicoidal plissada em 3D, com o aço à vista' },
+  { foto: 'vento', titulo: 'Vento', texto: 'NBR 6123:2023. Escolha um dos 5.571 municípios e a velocidade básica vem do mapa de isopletas.', alt: 'Janela do vento com o mapa de isopletas do Brasil' },
 ];
 const mais = [
-  'Lajes maciças e treliçadas', 'Vigas-parede com aberturas', 'Pilares-parede', 'Diagramas e tensões em cascas',
-  'Análise de sólidos, com tensões e bielas', 'Estabilidade global pelo γz', 'Efeitos de segunda ordem (P-Δ)', 'Sondagem e molas de solo',
-  'Planta de formas e de vigotas', 'Planta de locação', 'Quadro de aço', 'Importação de DXF',
+  'Lajes maciças e treliçadas', 'Cascas', 'Pilares-parede', 'Combinações pela NBR 8681', 'Desaprumo e P-Δ', 'Estabilidade pelo γz',
+  'Construção pavimento por pavimento', 'Interação solo-estrutura', 'Importação de DXF', 'Pranchas em PDF e DXF', 'Lajes armadas em IFC', 'Quadro de aço',
 ];
 ---
-<BaseLayout title={s.name} description={`${s.name}: ${s.tagline}. Entre na lista de espera.`} image={`${F}armadura-3d.webp`}>
-  <TopoAport />
+<BaseLayout title={s.name} description={`${s.name}: ${s.tagline}. Entre na lista de espera.`} image={`${F}janela.jpg`}>
+  <section class="abre" aria-label="Apresentação do A-PORT">
+    <Trecho nome="topo" estreito="topo-p" w={1920} h={1080} class="abre__fundo" alt="Prédio de nove pavimentos girando: a estrutura, o momento fletor das vigas e dos pilares, as lajes em cores e a deformada" />
+    <div class="container abre__texto">
+      <span class="eyebrow">Em desenvolvimento</span>
+      <h1>A-PORT</h1>
+      <p class="abre__frase">O edifício de concreto inteiro em um só modelo 3D, do lançamento à prancha.</p>
+      <p>Pela NBR 6118:2023, com motor de cálculo próprio.</p>
+      <a class="btn btn--primary" href={zap} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {s.buy.label}</a>
+      <div class="passos">{passos.map(([nome, t], i) => <button type="button" data-t={t} aria-pressed={i === 0 ? 'true' : 'false'}>{nome}</button>)}</div>
+    </div>
+  </section>
 
-  <section class="section" id="recursos">
+  <section class="janela">
+    <div class="container cabeca">
+      <h2>Você desenha o prédio. O modelo de cálculo nasce dele.</h2>
+      <p>Traga a arquitetura em DXF e lance vigas, pilares, lajes e fundações nas medidas reais. Barras, cascas, trechos rígidos e molas saem desse desenho.</p>
+    </div>
+    <a class="janela__foto" href={`${F}janela.webp`} target="_blank" rel="noopener"><img src={`${F}janela.webp`} width="2400" height="1350" loading="lazy" alt="Janela do A-PORT com um prédio de nove pavimentos e os diagramas de momento em 3D, entre a fita de comandos, as propriedades e o navegador" /></a>
+  </section>
+
+  <section class="parede">
+    <div class="parede__inner">
+      <div>
+        <h2>O caminho das forças, à vista</h2>
+        <p>Um pilar de 900 kN anda em cima de uma viga-parede com janela. A compressão, em vermelho, procura os apoios. A tração, em azul, contorna a abertura.</p>
+        <p>Desse caminho saem as bielas, os tirantes e a armadura, com a verificação dos nós, dos apoios e da ancoragem.</p>
+      </div>
+      <Trecho nome="parede" w={1200} h={962} alt="Viga-parede com janela: compressão em vermelho e tração em azul enquanto o pilar de cima anda de um lado para o outro" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container dupla">
+      <article>
+        <Trecho nome="laje" alt="Lajes de um pavimento com os momentos em cores, nas duas direções" />
+        <h3>Lajes e vigas na mesma conta</h3>
+        <p>As lajes maciças entram como casca, com qualquer contorno. As treliçadas entram nervura por nervura. Tudo trabalha junto com as vigas e os pilares.</p>
+      </article>
+      <article>
+        <Trecho nome="deformada" alt="Deformada do prédio, ampliada, com as sacadas descendo" />
+        <h3>Quanto a estrutura desce</h3>
+        <p>A flecha leva em conta a armadura detalhada, a fissuração, a fluência e a retração. O peso próprio pode entrar pavimento por pavimento, na ordem da obra.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="aco">
+    <Trecho nome="aco" estreito="aco-p" class="aco__fundo" alt="Armaduras de um prédio em 3D, com uma cor para cada bitola" />
+    <div class="container aco__texto">
+      <h2>Cada barra no lugar dela</h2>
+      <p>Vigas, pilares, lajes, escadas e fundações armadas em 3D, uma cor por bitola. O encontro das barras no nó se confere antes da obra.</p>
+    </div>
+  </section>
+
+  <section class="section pecas">
     <div class="container">
-      <div class="section-head">
-        <h2>O que o A-PORT faz</h2>
-        <p class="lead">As imagens são da versão em desenvolvimento, com exemplos calculados no próprio programa.</p>
+      <div class="cabeca">
+        <h2>A conta, a armação e a prancha</h2>
+        <p>Abra uma peça e veja na mesma tela a armação, os esforços e quanto cada verificação está usando. Mudou uma barra, a conta e a prancha acompanham.</p>
       </div>
-      <div class="partes">
-        {partes.map((p) => (
-          <article class="parte">
-            <div>
-              <h3>{p.titulo}</h3>
-              <p>{p.texto}</p>
-              <ul>{p.itens.map((i) => <li><Icon name="check" size={18} /> <span>{i}</span></li>)}</ul>
-            </div>
-            <a href={F + p.foto} target="_blank" rel="noopener"><img src={F + p.foto} alt={p.alt} width="1600" height="900" loading="lazy" /></a>
-          </article>
-        ))}
-      </div>
-      <div class="mais">
-        <h3>E tem mais</h3>
-        <ul>{mais.map((m) => <li><Icon name="check" size={18} /> <span>{m}</span></li>)}</ul>
+      <figure class="larga"><a href={`${F}viga-janela.webp`} target="_blank" rel="noopener"><picture><source media="(max-width: 860px)" srcset={`${F}viga-celular.webp`} width="1280" height="1020" /><img src={`${F}viga-janela.webp`} width="2400" height="1350" loading="lazy" alt="Viga contínua aberta no A-PORT, com a armação, os diagramas e o quadro de verificações" /></picture></a></figure>
+      <div class="par">
+        <figure><a href={`${F}pilar.webp`} target="_blank" rel="noopener"><img src={`${F}pilar.webp`} width="1600" height="1000" loading="lazy" alt="Superfície de interação de um pilar, com a força normal e os dois momentos" /></a><figcaption><strong>Pilares</strong> Flexão oblíqua composta e segunda ordem local, até o método geral.</figcaption></figure>
+        <figure><a href={`${F}prancha.webp`} target="_blank" rel="noopener"><img src={`${F}prancha.webp`} width="1600" height="1000" loading="lazy" alt="Pranchas do edifício montadas no A-PORT" /></a><figcaption><strong>Pranchas</strong> Formas, lajes, vigas, pilares e fundações, de A4 a A0, com carimbo e quadro de aço.</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section class="section concreto--claro" id="validacao">
-    <div class="container regua">
-      <div>
-        <h2>Motor de cálculo próprio, testado em 272 casos</h2>
-        <p class="lead">Comparamos os resultados com fórmulas exatas, livros, artigos técnicos e outros programas. Os testes vão de vigas simples a prédios, reservatórios e cascas.</p>
+  <section class="section section--soft">
+    <div class="container">
+      <div class="trio">
+        {cadaUm.map((c) => (
+          <article>
+            <a href={`${F}${c.foto}.webp`} target="_blank" rel="noopener"><img src={`${F}${c.foto}.webp`} loading="lazy" alt={c.alt} /></a>
+            <h3>{c.titulo}</h3>
+            <p>{c.texto}</p>
+          </article>
+        ))}
       </div>
-      <dl>
-        <div><dt>casos com resultado igual ao da referência, dentro da tolerância</dt><dd>262</dd></div>
-        <div><dt>casos acima da carga de flambagem, que o programa recusa, como deve ser</dt><dd>2</dd></div>
-        <div><dt>casos com diferença ou limitação já identificada</dt><dd>8</dd></div>
-      </dl>
+      <ul class="mais" aria-label="Também no programa">{mais.map((m) => <li>{m}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section concreto--claro" id="validacao">
+    <div class="container conta">
+      <figure><img src={`${F}conta-de-flexao.webp`} width="1600" height="900" loading="lazy" alt="Trecho da memória de cálculo: posição da linha neutra e área de aço, com as fórmulas e os valores" /></figure>
+      <div>
+        <h2>A conta aberta, linha por linha</h2>
+        <p>Cada peça tem a memória de cálculo com fórmulas, valores e o item da norma, pronta para imprimir ou salvar em PDF.</p>
+        <p class="casos"><strong>272</strong> <span>casos de conferência do motor, contra fórmulas exatas, livros e ensaios publicados</span></p>
+        <p>Da viga em balanço ao prédio de 26 andares: 262 dentro da tolerância, 2 recusados por passarem da carga crítica, como deve ser, e 8 com limite conhecido e documentado.</p>
+      </div>
     </div>
   </section>
 
@@ -105,52 +124,112 @@ const mais = [
     <div class="container espera__inner">
       <div>
         <h2>Lista de espera do A-PORT</h2>
-        <p>Quer usar o A-PORT assim que ele for lançado? Envie a mensagem e acompanhe as novidades pelo nosso grupo no WhatsApp.</p>
+        <p>O programa está em desenvolvimento. Mande a mensagem e avisamos quando ele for lançado.</p>
       </div>
       <a class="btn btn--primary" href={zap} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {s.buy.label}</a>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section outros">
     <div class="container">
       <h2>Outros softwares</h2>
-      <ul class="others">
-        {others.map((o) => <li><a href={`/softwares/${o.id}/`}><strong>{o.name}</strong> <span>{o.tagline}</span></a></li>)}
-      </ul>
+      <ul>{others.map((o) => <li><a href={`/softwares/${o.id}/`}><strong>{o.name}</strong> <span>{o.tagline}</span></a></li>)}</ul>
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  const v = document.querySelector<HTMLVideoElement>('.abre video'), b = [...document.querySelectorAll<HTMLButtonElement>('.passos button')];
+  if (v) {
+    const t = b.map((x) => Number(x.dataset.t));
+    v.addEventListener('timeupdate', () => { const i = v.currentTime > 11.4 ? 0 : t.findLastIndex((x) => v.currentTime >= x); b.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); });
+    b.forEach((x, k) => x.addEventListener('click', () => { if (!v.src) return; v.currentTime = t[k]! + (k ? 0.4 : 0); }));
+  }
+</script>
+
 <style>
-  .partes { display: grid; gap: clamp(3rem, 7vw, 5.5rem); }
-  .parte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
-  .parte:nth-child(even) > div { order: 2; }
-  .parte:nth-child(even) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
-  .parte h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
-  .parte ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
-  .parte li { display: grid; grid-template-columns: 18px 1fr; gap: .6rem; }
-  .parte li :global(svg) { margin-top: .3rem; color: var(--indigo-2); }
-  .parte img { width: 100%; height: auto; box-shadow: var(--shadow-lg); border-radius: var(--radius); }
-  .mais { margin-top: clamp(3rem, 7vw, 5.5rem); padding-top: 2rem; border-top: 1px solid var(--border); }
-  .mais h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
-  .mais ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
-  .mais li { display: grid; grid-template-columns: 18px 1fr; gap: .6rem; }
-  .mais li :global(svg) { margin-top: .3rem; color: var(--indigo-2); }
-  .regua { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .regua dl { margin: 0; display: grid; }
-  .regua dl div { display: grid; grid-template-columns: 7.5rem 1fr; align-items: baseline; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid rgb(19 10 64 / 18%); }
-  .regua dd { order: -1; margin: 0; text-align: right; font-family: var(--font-titulo); font-weight: 700; font-size: 3rem; line-height: 1; color: var(--indigo); }
+  .abre { position: relative; background: #131a28; color: #e9ebf2; }
+  .abre :global(.abre__fundo) { position: absolute; inset: 0; }
+  .abre :global(.abre__fundo)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(11 14 21 / 82%), rgb(11 14 21 / 45%) 38%, transparent 62%); pointer-events: none; }
+  .abre__texto { position: relative; min-height: min(calc(100svh - 84px), 900px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 3rem; pointer-events: none; }
+  .abre__texto > * { pointer-events: auto; max-width: 27rem; }
+  .abre .eyebrow { color: #cfd3df; }
+  .abre h1 { color: #fff; font-size: clamp(3.6rem, 9vw, 6.5rem); line-height: .95; margin-bottom: .25em; }
+  .abre__frase { font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.35; color: #fff; text-wrap: balance; }
+  .abre .btn { margin-top: .75rem; }
+  .passos { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin-top: clamp(2rem, 7vh, 4.5rem); max-width: 40rem !important; }
+  .passos button { padding: .7rem 0 .55rem; min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: none; color: #b4b9c9; font: inherit; font-size: .95rem; cursor: pointer; transition: color .3s, border-color .3s; }
+  .passos button[aria-pressed='true'] { color: #fff; border-color: var(--creme); }
+
+  .cabeca { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 4.5rem); align-items: end; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .cabeca h2, .cabeca p { margin: 0; }
+  .cabeca p { max-width: 58ch; }
+
+  .janela { background: #0b0e15; color: #c3c8d6; padding-top: clamp(3.5rem, 8vw, 6rem); overflow: hidden; }
+  .janela h2, .parede h2, .aco h2 { color: #fff; }
+  .janela__foto { display: block; width: min(1680px, 100% - 2.5rem); margin-inline: auto; }
+  .janela__foto img { width: 100%; height: auto; border: 1px solid #2a3040; border-bottom: 0; }
+
+  .parede { background: #0b0e15; color: #c3c8d6; border-top: 1px solid #1d2331; }
+  .parede__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: center; gap: 1rem clamp(1.5rem, 5vw, 4.5rem); width: min(var(--container), 100% - 2.5rem); margin-inline: auto; padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .parede :global(.trecho) { background: #0b0e15; overflow: visible; margin-bottom: 2rem; }
+  .parede :global(.trecho__botao) { right: 0; bottom: -2.75rem; }
+
+  .dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+  .dupla h3, .trio h3 { margin: 1.25rem 0 .4rem; font-size: clamp(1.35rem, 2vw, 1.7rem); }
+  .dupla p, .trio p { margin: 0; }
+
+  .aco { position: relative; background: #0e131e; color: #d5d9e4; }
+  .aco :global(.aco__fundo) { position: absolute; inset: 0; }
+  .aco :global(.aco__fundo)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(11 14 21 / 90%), rgb(11 14 21 / 35%) 30%, transparent 50%); pointer-events: none; }
+  .aco__texto { position: relative; min-height: min(56vw, 860px); display: flex; flex-direction: column; justify-content: flex-end; padding-block: 2.5rem; pointer-events: none; }
+  .aco__texto h2 { margin-bottom: .35em; }
+  .aco__texto p { margin: 0; max-width: 56ch; }
+
+  figure { margin: 0; }
+  .larga img, .par img, .trio img { width: 100%; height: auto; box-shadow: var(--shadow-lg); }
+  .par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2rem); margin-top: clamp(1.25rem, 3vw, 2rem); }
+  .par figcaption { margin-top: .8rem; color: var(--text-muted); }
+  .par strong { color: var(--indigo); }
+
+  .trio { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.25rem); }
+  .trio article:first-child { grid-row: span 2; }
+  .trio img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .trio article:first-child img { aspect-ratio: 1.42; }
+  .mais { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 1.5rem 0 0; border-top: 1px solid #cfcfd6; columns: 4; column-gap: 2rem; }
+  .mais li { padding: .3rem 0; break-inside: avoid; }
+
+  .conta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+  .conta figure { background: #fff; box-shadow: var(--shadow-lg); padding: clamp(.5rem, 2vw, 1.5rem); }
+  .conta img { width: 100%; height: auto; }
+  .conta p:last-child { margin: 0; }
+  .casos { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: center; margin: 1.75rem 0; }
+  .casos strong { font-family: var(--font-titulo); font-size: clamp(3.6rem, 7vw, 5.4rem); line-height: 1; color: var(--indigo); }
+  .casos span { max-width: 26ch; line-height: 1.4; }
+
   .espera { background: #120a3a; color: #dedcf0; }
   .espera h2 { color: #fff; }
   .espera p { margin: 0; max-width: 56ch; }
   .espera__inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
-  .others { list-style: none; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
-  .others a { display: block; padding: 1.1rem 1.25rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; }
-  .others strong { color: var(--navy-900); display: block; }
-  .others span { color: var(--text-muted); font-size: .93rem; }
+  .outros ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+  .outros a { display: block; padding: 1.1rem 1.25rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; }
+  .outros strong { color: var(--indigo); display: block; }
+  .outros span { color: var(--text-muted); font-size: .93rem; }
+
+  @media (max-width: 1000px) { .mais { columns: 2; } }
   @media (max-width: 860px) {
-    .parte, .parte:nth-child(even), .regua { grid-template-columns: minmax(0, 1fr); }
-    .parte:nth-child(even) > div { order: 0; }
-    .regua dl div { grid-template-columns: 5.5rem 1fr; }
+    .abre { background: linear-gradient(#1a2233, #0b0e15); }
+    .abre :global(.abre__fundo) { position: relative; inset: auto; aspect-ratio: 5 / 4; width: 100%; }
+    .abre :global(.abre__fundo)::after { background: linear-gradient(0deg, #151c2b, transparent 22%); }
+    .abre__texto { min-height: 0; padding-block: 0 2.25rem; margin-top: -1.25rem; }
+    .passos { order: -1; margin: 0 0 1rem; gap: 0 1.25rem; }
+    .passos button { font-size: .875rem; }
+    .cabeca, .dupla, .par, .trio, .conta { grid-template-columns: minmax(0, 1fr); }
+    .janela__foto { width: 100%; }
+    .parede__inner { grid-template-columns: minmax(0, 1fr); padding-block: 2.75rem 2rem; }
+    .aco :global(.aco__fundo) { position: relative; inset: auto; aspect-ratio: 1; }
+    .aco__texto { min-height: 0; padding-block: 1.25rem 2.75rem; }
+    .dupla { gap: 2.75rem; }
+    .conta > div { order: -1; }
   }
 </style>
